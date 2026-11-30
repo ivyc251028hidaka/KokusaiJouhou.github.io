@@ -292,6 +292,7 @@ const typeLinks = {
 let currentIndex = 0;
 const answers = Array(questions.length).fill(null);
 let selectedInterest = null;
+let autoNextTimer = null;
 
 const $ = id => document.getElementById(id);
 
@@ -299,7 +300,25 @@ function showScreen(id) {
   ["start-screen", "quiz-screen", "interest-screen", "result-screen"].forEach(x => {
     $(x).classList.toggle("hidden", x !== id);
   });
+
+  const isQuiz = id === "quiz-screen";
+  const isStart = id === "start-screen";
+
+  $("brand-subtitle").classList.toggle("hidden", isQuiz);
+  $("header-progress").classList.toggle("hidden", !isQuiz);
+  $("header-back-btn").style.visibility = isStart ? "hidden" : "visible";
+
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderProgressDots() {
+  const wrap = $("progress-dots");
+  wrap.innerHTML = "";
+  for (let i = 0; i < questions.length; i++) {
+    const dot = document.createElement("span");
+    dot.className = "dot" + (i === currentIndex ? " active" : i < currentIndex ? " done" : "");
+    wrap.appendChild(dot);
+  }
 }
 
 // ========================================
@@ -307,15 +326,17 @@ function showScreen(id) {
 // ========================================
 
 function renderQuestion() {
+  if (autoNextTimer) {
+    clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+  }
+
   const q = questions[currentIndex];
 
-  $("step-label").textContent = `Q${currentIndex + 1} / ${questions.length}`;
-  $("step-percent").textContent =
-    `${Math.round((currentIndex + 1) / questions.length * 100)}%`;
+  $("step-label").textContent = `${currentIndex + 1}/${questions.length}`;
+  renderProgressDots();
 
-  $("progress-fill").style.width =
-    `${(currentIndex + 1) / questions.length * 100}%`;
-
+  $("question-number").textContent = `Q${currentIndex + 1}`;
   $("question-text").textContent = q.text;
 
   // 画像を表示する
@@ -334,22 +355,19 @@ function renderQuestion() {
 
   inner.appendChild(img);
 
-  // 回答ボタンを作る
+  // 回答ボタンを作る（1〜4の番号＋ハート付き）
   $("choices").innerHTML = "";
 
   q.choices.forEach((choice, index) => {
     const b = document.createElement("button");
+    const isSelected = answers[currentIndex] === index;
 
     b.type = "button";
-    b.className =
-      "choice" + (answers[currentIndex] === index ? " selected" : "");
-
-    b.setAttribute(
-      "aria-pressed",
-      answers[currentIndex] === index ? "true" : "false"
-    );
+    b.className = "choice" + (isSelected ? " selected" : "");
+    b.setAttribute("aria-pressed", isSelected ? "true" : "false");
 
     b.innerHTML = `
+      <span class="choice-num">${index + 1}</span>
       <span class="choice-text"></span>
       <span class="heart" aria-hidden="true">
         <svg viewBox="0 0 32 32">
@@ -362,19 +380,28 @@ function renderQuestion() {
 
     b.addEventListener("click", () => {
       answers[currentIndex] = index;
-      renderQuestion();
+
+      // タップした選択肢をピンク表示に切り替え
+      document.querySelectorAll("#choices .choice").forEach((el, idx) => {
+        el.classList.toggle("selected", idx === index);
+        el.setAttribute("aria-pressed", idx === index ? "true" : "false");
+      });
+
+      // 0.36秒後に自動で次の質問へ遷移
+      if (autoNextTimer) clearTimeout(autoNextTimer);
+      autoNextTimer = setTimeout(() => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          renderInterests();
+          showScreen("interest-screen");
+        }
+      }, 360);
     });
 
     $("choices").appendChild(b);
   });
-
-  $("back-btn").disabled = currentIndex === 0;
-  $("back-btn").style.opacity = currentIndex === 0 ? ".45" : "1";
-
-  $("next-btn").disabled = answers[currentIndex] === null;
-
-  $("next-btn").textContent =
-    currentIndex === questions.length - 1 ? "Q13へ →" : "次へ →";
 }
 
 // ========================================
@@ -623,21 +650,24 @@ $("start-btn").addEventListener("click", () => {
   showScreen("quiz-screen");
 });
 
-$("back-btn").addEventListener("click", () => {
-  if (currentIndex > 0) {
-    currentIndex--;
-    renderQuestion();
+$("header-back-btn").addEventListener("click", () => {
+  if (autoNextTimer) {
+    clearTimeout(autoNextTimer);
+    autoNextTimer = null;
   }
-});
 
-$("next-btn").addEventListener("click", () => {
-  if (answers[currentIndex] === null) return;
-
-  if (currentIndex < questions.length - 1) {
-    currentIndex++;
+  if (!$("quiz-screen").classList.contains("hidden")) {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    } else {
+      showScreen("start-screen");
+    }
+  } else if (!$("interest-screen").classList.contains("hidden")) {
+    currentIndex = questions.length - 1;
     renderQuestion();
-  } else {
-    renderInterests();
+    showScreen("quiz-screen");
+  } else if (!$("result-screen").classList.contains("hidden")) {
     showScreen("interest-screen");
   }
 });
@@ -667,3 +697,6 @@ window.addEventListener("resize", () => {
     drawRadar(calculateScores());
   }
 });
+
+// 初期表示
+showScreen("start-screen");
