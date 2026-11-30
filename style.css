@@ -721,122 +721,179 @@ textarea:focus {
 
 /* ---------- スマートフォン対応 ---------- */
 
-@media (max-width: 560px) {
+/* =========================================
+   スマホ向け：1画面（スクロール無し）最適化
+   ========================================= */
+@media (max-width: 600px) {
+  /* スタート画面・質問画面・Q13画面表示時は画面高さを100dvhに固定 */
+  body:has(#start-screen:not(.hidden)),
+  body:has(#quiz-screen:not(.hidden)),
+  body:has(#interest-screen:not(.hidden)) {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
   .app {
-    width: min(100% - 14px, 760px);
-    padding-top: 12px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 16px);
   }
 
+  /* 1. ヘッダーをコンパクトに */
   .brand {
-    margin-bottom: 14px;
-    border-radius: 0 0 25px 25px;
+    min-height: auto;
+    padding: 8px 12px 10px;
+    margin: 0 -8px 8px;
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    top: 9px;
+    left: 10px;
+  }
+  .brand::after {
+    font-size: 1.3rem;
+    top: 8px;
+    right: 10px;
+  }
+  .brand h1 {
+    font-size: 1.15rem;
+  }
+  .brand p {
+    font-size: 0.72rem;
+    margin-top: 2px;
   }
 
-  .panel {
-    border-radius: 21px;
-    padding: 16px 13px;
+  /* 2. パネルを画面の残り高さいっぱいに広げる */
+  #start-screen,
+  #quiz-screen,
+  #interest-screen {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 10px;
+    margin-bottom: 8px;
+    border-radius: 18px;
   }
 
-  .question-text {
-    padding-left: 88px;
-    min-height: 76px;
+  /* 進捗バーと質問文の余白を詰める */
+  .eyebrow {
+    font-size: 0.78rem;
+    margin-bottom: 4px;
+  }
+  .progress {
+    height: 8px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  #quiz-screen h2,
+  #start-screen h2,
+  #interest-screen h2 {
+    font-size: 0.98rem;
+    line-height: 1.4;
+    margin: 0 0 6px;
+    flex-shrink: 0;
   }
 
-  .question-text::before {
-    width: 74px;
-    height: 64px;
-    font-size: 1.6rem;
-  }
-
+  /* 3. イラスト枠を空きスペースに合わせて自動調整（ここがポイント） */
   .illustration-frame {
-    width: min(100%, 420px);
-    margin-bottom: 16px;
+    flex: 1;
+    min-height: 76px;
+    max-height: 160px;
+    margin: 0 auto 8px;
+    display: flex;
+    width: 100%;
+  }
+  .illustration-inner {
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+  }
+  .scene-emoji {
+    font-size: clamp(2.2rem, 9vh, 3.6rem);
+    line-height: 1.1;
+  }
+  .scene-label {
+    margin-top: 4px;
+    font-size: 0.72rem;
+    padding: 2px 10px;
   }
 
+  /* 4. 選択肢をコンパクトに（押しやすさは維持） */
+  .choices {
+    gap: 6px;
+    flex-shrink: 0;
+  }
   .choice {
-    grid-template-columns: minmax(0, 1fr) 38px;
-    gap: 8px;
-    padding: 11px 10px;
-    min-height: 62px;
-    border-radius: 17px;
+    min-height: 44px;
+    padding: 6px 10px 6px 14px;
+    border-width: 2px;
+    grid-template-columns: minmax(0, 1fr) 34px;
+    gap: 6px;
   }
-
+  .choice-text {
+    font-size: 0.84rem;
+    line-height: 1.25;
+  }
   .heart {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
-
   .heart svg {
-    width: 29px;
-    height: 29px;
+    width: 20px;
+    height: 20px;
   }
 
-  .result-top {
-    grid-template-columns: 1fr;
+  /* ヒント文はスペース節約のためスマホでは非表示 */
+  #quiz-screen .hint {
+    display: none;
   }
 
-  .result-character {
-    min-height: 145px;
+  /* 5. ナビゲーションボタンを下部に固定 */
+  .nav-row {
+    margin-top: auto;
+    padding-top: 8px;
+    flex-shrink: 0;
+  }
+  .btn {
+    padding: 9px 18px;
+    font-size: 0.88rem;
   }
 
-  .compare {
-    grid-template-columns: 1fr;
+  /* Q13（興味選択画面）のコンパクト調整 */
+  .note {
+    font-size: 0.75rem;
+    padding: 8px 10px;
+    margin-bottom: 8px;
   }
-
-  .score-list {
-    padding: 12px;
-    gap: 12px;
+  .interest-grid {
+    gap: 6px;
   }
-
-  .score-row {
-    grid-template-columns: 68px minmax(0, 1fr) 38px;
-    gap: 7px;
+  .interest-option {
+    padding: 7px 9px;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
-
-  .score-row strong {
+  .interest-option span {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  #interest-screen label {
+    margin: 8px 0 4px !important;
     font-size: 0.82rem;
   }
-
-  .score-track {
-    height: 14px;
-  }
-}
-
-/* ---------- 小さいスマートフォン ---------- */
-
-@media (max-width: 360px) {
-  .question-text {
-    padding-left: 70px;
-  }
-
-  .question-text::before {
-    width: 60px;
-    height: 58px;
-    font-size: 1.35rem;
-  }
-
-  .choice {
-    grid-template-columns: minmax(0, 1fr) 32px;
-    gap: 5px;
-    padding: 10px 8px;
-  }
-
-  .choice-text {
-    font-size: 0.87rem;
-  }
-
-  .heart {
-    width: 30px;
-    height: 30px;
-  }
-
-  .heart svg {
-    width: 26px;
-    height: 26px;
-  }
-
-  .interest-grid {
-    grid-template-columns: 1fr;
+  textarea {
+    min-height: 48px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
   }
 }
 
