@@ -6,7 +6,7 @@
 const questions = [
   {
     text: "友達がたくさんの荷物を持って歩いています。あなたならどうする？",
-    illustration: "images/Q1.jpg",
+    illustration: "images/Q1.png",
     label: "荷物を持っている友達",
     choices: [
       { text: "他の人にも声をかけて、一緒に運ぶ", type: "A", score: 1 },
@@ -17,7 +17,7 @@ const questions = [
   },
   {
     text: "友達が学校のことで悩んでいると話してきました。あなたならどうする？",
-    illustration: "images/Q2.jpg",
+    illustration: "images/Q2.png",
     label: "悩みを話す友達",
     choices: [
       { text: "身近な環境を整えたり、気分転換できる方法を提案する", type: "E", score: 1 },
@@ -28,7 +28,7 @@ const questions = [
   },
   {
     text: "グループで作業をしていて、一人だけ作業が遅れています。あなたならどうする？",
-    illustration: "images/Q3.jpg",
+    illustration: "images/Q3.png",
     label: "みんなで取り組む作業",
     choices: [
       { text: "「一緒にやろう」と声をかける", type: "A", score: 3 },
@@ -39,7 +39,7 @@ const questions = [
   },
   {
     text: "学校に転校生が来た。周りになじめるために、あなたならどうする？",
-    illustration: "images/Q4.jpg",
+    illustration: "images/Q4.png",
     label: "転校してきた人",
     choices: [
       { text: "自分から話しかけて、みんなの輪に誘う", type: "A", score: 1 },
@@ -50,7 +50,7 @@ const questions = [
   },
   {
     text: "家族が忙しそうにしているとき、あなたはどうすることが多い？",
-    illustration: "images/Q5.jpg",
+    illustration: "images/Q5.png",
     label: "忙しそうな家族",
     choices: [
       { text: "兄弟の面倒を進んで見る", type: "B", score: 1 },
@@ -61,7 +61,7 @@ const questions = [
   },
   {
     text: "友達が勉強で分からないところがあると言っています。あなたならどうする？",
-    illustration: "images/Q6.jpg",
+    illustration: "images/Q6.png",
     label: "勉強で困っている友達",
     choices: [
       { text: "隣で一緒に問題を解いてみる", type: "C", score: 2 },
@@ -72,7 +72,7 @@ const questions = [
   },
   {
     text: "みんなで地域のイベントの準備をしています。作業がなかなか進みません。あなたならどうする？",
-    illustration: "images/Q7.jpg",
+    illustration: "images/Q7.png",
     label: "地域イベントの準備",
     choices: [
       { text: "「みんなでやろう！」と声をかけて働き始める", type: "A", score: 2 },
@@ -83,7 +83,7 @@ const questions = [
   },
   {
     text: "電車やバスで、年配の人が立っています。席が空いたらどうする？",
-    illustration: "images/Q8.jpg",
+    illustration: "images/Q8.png",
     label: "バスや電車の座席",
     choices: [
       { text: "「どうぞ」と声をかける", type: "F", score: 4 },
@@ -94,7 +94,7 @@ const questions = [
   },
   {
     text: "学校で友達がみんなの前で発表することになり、前日に「緊張する」と相談してきた。あなたならどうする？",
-    illustration: "images/Q9.jpg",
+    illustration: "images/Q9.png",
     label: "発表を前に緊張する友達",
     choices: [
       { text: "「大丈夫！」と声をかけて元気づける", type: "A", score: 4 },
@@ -105,7 +105,7 @@ const questions = [
   },
   {
     text: "友達の誕生日会をみんなで準備することになりました。あなたは何をする？",
-    illustration: "images/Q10.jpg",
+    illustration: "images/Q10.png",
     label: "誕生日会の準備",
     choices: [
       { text: "みんなに声をかけて、準備を進める", type: "A", score: 2 },
@@ -116,7 +116,7 @@ const questions = [
   },
   {
     text: "友達と街を歩いていて、道に迷っている人を見かけました。あなたならどうする？",
-    illustration: "images/Q11.jpg",
+    illustration: "images/Q11.png",
     label: "道に迷っている人",
     choices: [
       { text: "道案内の看板や周辺の様子を確認し、分かりやすい道を探す", type: "E", score: 3 },
@@ -127,7 +127,7 @@ const questions = [
   },
   {
     text: "誰かのために何かをするとき、あなたはどんなことを大切にする？",
-    illustration: "images/Q12.jpg",
+    illustration: "images/Q12.png",
     label: "誰かを思いやる気持ち",
     choices: [
       { text: "自然や環境を大切にし、みんなが気持ちよく過ごせる場所にすること", type: "E", score: 3 },
