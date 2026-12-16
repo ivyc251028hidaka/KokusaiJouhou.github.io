@@ -26,7 +26,7 @@ const questions = [
   },
   {
     text: "グループで作業をしていて、一人だけ作業が遅れています。あなたならどうする？",
-    illustration: "images/Q3 - kezuri.png",
+    illustration: "images/Q3.png",
     label: "みんなで取り組む作業",
     choices: [
       { text: "「一緒にやろう」と声をかける", type: "A", score: 3 },
